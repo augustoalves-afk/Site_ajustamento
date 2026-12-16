@@ -1,0 +1,147 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<section class="hero">
+
+    <div class="container">
+
+        <span class="identificador">
+            EAM 380 | MATERIAL DE APOIO
+        </span>
+
+        <h1>
+            Ajustamento de<br>
+            Observações
+        </h1>
+
+        <p>
+            Método dos Mínimos Quadrados aplicado à
+            Engenharia de Agrimensura e Cartográfica.
+        </p>
+
+        <p>
+            Modelagem matemática, processamento matricial
+            e análise dos resultados.
+        </p>
+
+        <a href="#ferramentas" class="botao">
+            Iniciar ajustamento
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="container secao" id="ferramentas">
+
+    <h2>Escolha o modo de ajustamento</h2>
+
+    <p class="descricao">
+        Selecione a forma de entrada dos dados para
+        realizar o ajustamento pelo método paramétrico.
+    </p>
+
+    <div class="grade">
+
+        <!-- MODELO MATEMÁTICO -->
+
+        <article class="card">
+
+            <span class="codigo">
+                01 — MODELAGEM
+            </span>
+
+            <div class="equacao">
+                \[ L_a = F(X_a) \]
+            </div>
+
+            <h3>Modelo matemático</h3>
+
+            <p>
+                Insira as equações de observação,
+                os parâmetros desconhecidos,
+                valores aproximados e precisões.
+            </p>
+
+            <p>
+                O sistema realiza as derivadas parciais,
+                constrói as matrizes e executa o ajustamento.
+            </p>
+
+            <hr>
+
+            <a href="/parametrico/matematico"
+               class="botao">
+
+                Acessar modelo matemático
+
+            </a>
+
+        </article>
+
+
+        <!-- ENTRADA MATRICIAL -->
+
+        <article class="card">
+
+            <span class="codigo">
+                02 — PROCESSAMENTO
+            </span>
+
+            <div class="equacao">
+                \[
+                \Delta X = (A^TPA)^{-1}A^TPL
+                \]
+            </div>
+
+            <h3>Entrada matricial</h3>
+
+            <p>
+                Insira diretamente as matrizes e vetores
+                necessários ao ajustamento de observações.
+            </p>
+
+            <p>
+                Realize as operações matriciais e obtenha
+                os parâmetros, resíduos e precisões.
+            </p>
+
+            <hr>
+
+            <a href="/parametrico/matricial"
+               class="botao">
+
+                Acessar entrada matricial
+
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<section class="container secao" id="sobre">
+
+    <h2>Sobre a plataforma</h2>
+
+    <p>
+        Desenvolvida como material de apoio à disciplina
+        EAM 380, esta plataforma busca auxiliar os
+        estudantes na compreensão dos métodos de
+        ajustamento de observações.
+    </p>
+
+    <p>
+        Além dos resultados finais, serão apresentados
+        os modelos matemáticos, matrizes intermediárias,
+        processos iterativos e análises estatísticas.
+    </p>
+
+</section>
+
+{% endblock %}

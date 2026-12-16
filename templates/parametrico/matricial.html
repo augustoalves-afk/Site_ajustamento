@@ -1,0 +1,254 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="pagina-matricial">
+
+    <!-- CABECALHO -->
+
+    <section class="hero-interno">
+
+        <div class="container">
+
+            <span class="identificador">
+                EAM 380 | MÉTODO PARAMÉTRICO
+            </span>
+
+            <h1>Entrada matricial</h1>
+
+            <p>Método dos Mínimos Quadrados</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="container secao">
+
+        <a class="voltar" href="/">
+            ← Voltar ao início
+        </a>
+
+
+        <!-- CONFIGURACAO DO PROBLEMA -->
+
+        <div class="configuracao-matricial">
+
+            <div class="campo">
+
+                <label for="n">Observações (n)</label>
+
+                <input type="number" id="n"
+                       min="1" max="100" value="4">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="u">Parâmetros (u)</label>
+
+                <input type="number" id="u"
+                       min="1" max="50" value="2">
+
+            </div>
+
+            <div class="campo">
+
+                <label>Graus de liberdade</label>
+
+                <output id="gl">2</output>
+
+            </div>
+
+            <button class="botao" id="gerar">
+                Gerar matrizes
+            </button>
+
+        </div>
+
+        <p id="aviso" class="aviso" role="status"></p>
+
+
+        <!-- AREA DE ENTRADA -->
+
+        <div class="area-trabalho">
+
+            <h2>Matrizes do ajustamento</h2>
+
+            <p class="instrucao">
+                Clique nos valores para editar ou cole
+                diretamente os dados do Excel.
+            </p>
+
+
+            <!-- MATRIZES E VETORES -->
+
+            <div class="grupo-matrizes">
+
+                <div class="bloco-matriz">
+
+                    <div class="nome-matriz">
+                        \( A \)
+                    </div>
+
+                    <p class="legenda-matriz">
+                        Configuração · <span id="dim-A"></span>
+                    </p>
+
+                    <div id="matriz-A"
+                         class="planilha-container"></div>
+
+                </div>
+
+
+                <div class="bloco-matriz">
+
+                    <div class="nome-matriz">
+                        \( L_b \)
+                    </div>
+
+                    <p class="legenda-matriz">
+                        Observações brutas
+                    </p>
+
+                    <div id="matriz-Lb"
+                         class="planilha-container"></div>
+
+                </div>
+
+
+                <div class="bloco-matriz">
+
+                    <div class="nome-matriz">
+                        \( L_0 \)
+                    </div>
+
+                    <p class="legenda-matriz">
+                        Observações calculadas
+                    </p>
+
+                    <div id="matriz-L0"
+                         class="planilha-container"></div>
+
+                </div>
+
+
+                <div class="bloco-matriz">
+
+                    <div class="nome-matriz">
+                        \( X_0 \)
+                    </div>
+
+                    <p class="legenda-matriz">
+                        Parâmetros aproximados
+                    </p>
+
+                    <div id="matriz-X0"
+                         class="planilha-container"></div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="linha-divisoria">
+
+
+            <!-- PESOS E VETOR L -->
+
+            <div class="grupo-matrizes">
+
+                <div class="bloco-matriz">
+
+                    <div class="nome-matriz">
+                        \( P \)
+                    </div>
+
+                    <p class="legenda-matriz">
+                        Matriz de pesos ·
+                        <span id="dim-P"></span>
+                    </p>
+
+                    <select id="tipo-P">
+
+                        <option value="diagonal">
+                            Diagonal
+                        </option>
+
+                        <option value="identidade">
+                            Identidade
+                        </option>
+
+                        <option value="completa">
+                            Completa
+                        </option>
+
+                    </select>
+
+                    <div id="matriz-P"
+                         class="planilha-container"></div>
+
+                </div>
+
+
+                <div class="bloco-matriz">
+
+                    <div class="nome-matriz">
+                        \( L = L_b - L_0 \)
+                    </div>
+
+                    <p class="legenda-matriz">
+                        Calculado automaticamente
+                    </p>
+
+                    <div id="matriz-L"
+                         class="planilha-container"></div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="linha-divisoria">
+
+
+            <!-- BOTOES -->
+
+            <div class="barra-acoes">
+
+                <button class="botao-claro" id="limpar">
+                    Limpar dados
+                </button>
+
+                <button class="botao" id="ajustar">
+                    Realizar ajustamento
+                </button>
+
+            </div>
+
+            <p id="erro-calculo"
+               class="aviso" role="alert"></p>
+
+        </div>
+
+
+        <!-- RESULTADOS -->
+
+        <div id="resultados"
+             class="area-trabalho" hidden>
+
+            <h2>Resultados do ajustamento</h2>
+
+            <div id="conteudo-resultados"></div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/matricial.js') }}">
+</script>
+
+{% endblock %}

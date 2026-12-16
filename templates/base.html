@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ajustamento de Observações | EAM 380</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+
+</head>
+
+<body>
+
+    <div class="faixa-institucional"></div>
+
+    <header class="cabecalho">
+
+        <div class="container navegacao">
+
+            <a href="/" class="identidade">
+                <strong>Ajustamento de Observações</strong>
+                <span>
+                    Engenharia de Agrimensura e Cartográfica | UFV
+                </span>
+            </a>
+
+            <nav>
+                <a href="/">Início</a>
+                <a href="/parametrico/matematico">Modelo matemático</a>
+                <a href="/parametrico/matricial">Entrada matricial</a>
+                <a class="disciplina" href="/#sobre">EAM 380</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>EAM 380 — Ajustamento de Observações</strong>
+
+            <p>Engenharia de Agrimensura e Cartográfica | UFV</p>
+
+            <p>Projeto estudantil de apoio ao ensino.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

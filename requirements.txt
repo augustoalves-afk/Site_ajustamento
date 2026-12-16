@@ -1,0 +1,8 @@
+@"
+Flask
+numpy
+scipy
+sympy
+pandas
+gunicorn
+"@ | Set-Content -Encoding ascii requirements.txt
